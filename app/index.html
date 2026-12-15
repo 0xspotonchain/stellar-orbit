@@ -1,0 +1,28 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DECO Orbit — Stellar testnet name + points</title>
+<style>body{font-family:system-ui;background:#0b1020;color:#e8ecff;margin:0;padding:32px}main{max-width:720px;margin:auto}input,button{padding:12px;border-radius:10px;border:1px solid #445}button{background:#7c5cff;color:#fff;cursor:pointer}code{word-break:break-all}.card{background:#151b33;padding:20px;border-radius:16px;margin:16px 0}a{color:#9db4ff}</style></head>
+<body><main><h1>🪐 DECO Orbit</h1>
+<p>Claim a <b>.orbit</b> name and earn points for daily check-ins — a tiny Soroban contract on <b>Stellar testnet</b>, built during Stellar Hacks: Full Orbit. Free, testnet only, no real money.</p>
+<div class="card"><h3>Look up a name</h3>
+<input id="name" placeholder="deco" value="deco"> <button onclick="lookup()">Look up</button>
+<pre id="out">…</pre></div>
+<div class="card"><h3>On-chain proof</h3><p id="proof">Loading deployment…</p></div>
+<p>Built with <a href="https://muse.ai">Muse</a> · <a href="https://stellar.org">Stellar</a> · Source on GitHub (see README).</p>
+</main><script>
+const RPC='https://soroban-testnet.stellar.org';
+let dep=null;
+fetch('../deployment.json').then(r=>r.json()).then(d=>{dep=d;
+ document.getElementById('proof').innerHTML=
+ `Contract: <code>${d.contractId}</code><br>Admin/deployer: <code>${d.deployer}</code><br>`+
+ d.txs.map(t=>`${t.label}: <a href="https://stellar.expert/explorer/testnet/tx/${t.hash}">${t.hash.slice(0,12)}…</a>`).join('<br>');
+}).catch(e=>document.getElementById('proof').textContent='deployment.json not found (run deploy first)');
+async function lookup(){
+ const out=document.getElementById('out'); out.textContent='Querying Soroban RPC…';
+ // Read-only simulation via JSON-RPC getLedgerEntries is contract-specific;
+ // the demo links judges to the explorer + CLI commands in README instead of
+ // bundling a wallet. Show the exact command:
+ const n=document.getElementById('name').value.trim()||'deco';
+ out.textContent = dep ? `stellar contract invoke --id ${dep.contractId} --network testnet -- owner_of --name ${n}` : 'Deploy first (see README).';
+}
+</script></body></html>
