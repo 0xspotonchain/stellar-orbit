@@ -1,0 +1,29 @@
+{
+  "network": "testnet",
+  "contractId": "CDUZLI3B7YWS6FRUVYFTUPDKKA6ASXC5DWT75HSAGDY4YUJWZT42IVWH",
+  "deployer": "GAIHWRG3TDPDKVGFYZPUSXT246UECKKR6BHUA7XNY525LV4U7QUPAXS2",
+  "wasmHash": "c35930b37b6d798134a79f5623939774342c81f536bacf3e60b8f98f848fa78d",
+  "txs": [
+    {
+      "label": "upload-wasm",
+      "hash": "9d7b22539a040c2420fc1e4d7c82e72950fba43d283ba59d91081417378db701"
+    },
+    {
+      "label": "deploy-contract",
+      "hash": "f449ca878e026c8e934724c68c500b634f3c2520c60e23726be9a324cfd98592"
+    },
+    {
+      "label": "init",
+      "hash": "b921e9a52fa77286330437d90139f632bb3cd2af7ca46156ffdd21cb6a533149"
+    },
+    {
+      "label": "register-deco",
+      "hash": "56de685c8e9f5cf8d49d10d7b4bf20674b294265c2f3d432af0164453a77e878"
+    },
+    {
+      "label": "checkin",
+      "hash": "2e996537689246aceb131f78c2c33720a25824cde594ef46a36ae1cefa663acf"
+    }
+  ],
+  "deployedAt": "2026-12-14T19:40:13.728Z"
+}
