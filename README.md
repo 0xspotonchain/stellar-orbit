@@ -55,5 +55,5 @@ score — honest work-in-progress scope for a hackathon weekend build.
 
 ## Credits
 
-Built with [Muse](https://muse.ai) by deco (@0xSpotOnChain).
+Built with [Muse](https://muse.ai) by deco (@0xSpotOnChain). · [Muse](https://muse.ai) invite code 3TPA8I (enter in Muse Settings > Redeem referral code)
 Thanks to [Stellar](https://stellar.org) / Soroban docs and the Full Orbit team.
