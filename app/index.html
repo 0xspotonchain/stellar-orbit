@@ -8,15 +8,16 @@
 <input id="name" placeholder="deco" value="deco"> <button onclick="lookup()">Look up</button>
 <pre id="out">…</pre></div>
 <div class="card"><h3>On-chain proof</h3><p id="proof">Loading deployment…</p></div>
-<p>Built with <a href="https://muse.ai">Muse</a> · <a href="https://stellar.org">Stellar</a> · Source on GitHub (see README).</p>
+<p>Built with <a href="https://muse.ai">Muse</a> (invite code 3TPA8I) by deco (@0xSpotOnChain) · <a href="https://stellar.org">Stellar</a> · <a href="https://github.com/0xspotonchain/stellar-orbit">Source on GitHub</a> · <a href="https://dorahacks.io/build/54518">DoraHacks build 54518</a>.</p>
 </main><script>
 const RPC='https://soroban-testnet.stellar.org';
 let dep=null;
 fetch('../deployment.json').then(r=>r.json()).then(d=>{dep=d;
  document.getElementById('proof').innerHTML=
  `Contract: <code>${d.contractId}</code><br>Admin/deployer: <code>${d.deployer}</code><br>`+
- d.txs.map(t=>`${t.label}: <a href="https://stellar.expert/explorer/testnet/tx/${t.hash}">${t.hash.slice(0,12)}…</a>`).join('<br>');
-}).catch(e=>document.getElementById('proof').textContent='deployment.json not found (run deploy first)');
+ d.txs.map(t=>`${t.label}: <a href="https://stellar.expert/explorer/testnet/tx/${t.hash}">${t.hash}</a>`).join('<br>');
+}).catch(e=>{dep={contractId:'CDUZLI3B7YWS6FRUVYFTUPDKKA6ASXC5DWT75HSAGDY4YUJWZT42IVWH',deployer:'GAIHWRG3TDPDKVGFYZPUSXT246UECKKR6BHUA7XNY525LV4U7QUPAXS2',txs:[{label:'upload-wasm',hash:'9d7b22539a040c2420fc1e4d7c82e72950fba43d283ba59d91081417378db701'},{label:'deploy-contract',hash:'f449ca878e026c8e934724c68c500b634f3c2520c60e23726be9a324cfd98592'},{label:'init',hash:'b921e9a52fa77286330437d90139f632bb3cd2af7ca46156ffdd21cb6a533149'},{label:'register-deco',hash:'56de685c8e9f5cf8d49d10d7b4bf20674b294265c2f3d432af0164453a77e878'},{label:'checkin',hash:'2e996537689246aceb131f78c2c33720a25824cde594ef46a36ae1cefa663acf'}]};
+ document.getElementById('proof').innerHTML=`Contract: <code>${dep.contractId}</code><br>Admin/deployer: <code>${dep.deployer}</code><br>`+dep.txs.map(t=>`${t.label}: <a href="https://stellar.expert/explorer/testnet/tx/${t.hash}">${t.hash}</a>`).join('<br>');});
 async function lookup(){
  const out=document.getElementById('out'); out.textContent='Querying Soroban RPC…';
  // Read-only simulation via JSON-RPC getLedgerEntries is contract-specific;
