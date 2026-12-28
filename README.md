@@ -38,8 +38,9 @@ node scripts/deploy.js target/wasm32v1-none/release/deco_orbit.wasm
 
 ## Demo
 
-Open `app/index.html` (static page; reads `deployment.json` and links every
-proof transaction). Judges can verify directly:
+Live demo: https://0xspotonchain.github.io/stellar-orbit/app/ (static page;
+reads `deployment.json` and links every proof transaction). Or open
+`app/index.html` locally. Judges can verify directly:
 
 ```bash
 stellar contract invoke --id <CONTRACT_ID> --network testnet -- stats
@@ -55,5 +56,5 @@ score — honest work-in-progress scope for a hackathon weekend build.
 
 ## Credits
 
-Built with [Muse](https://muse.ai) by deco (@0xSpotOnChain). · [Muse](https://muse.ai) invite code 3TPA8I (enter in Muse Settings > Redeem referral code)
+Built with [Muse](https://muse.ai) (invite code 3TPA8I) by deco (@0xSpotOnChain).
 Thanks to [Stellar](https://stellar.org) / Soroban docs and the Full Orbit team.
