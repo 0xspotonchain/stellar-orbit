@@ -29,4 +29,4 @@ Explorer: https://stellar.expert/explorer/testnet/tx/<hash>
 2. Optional: enable GitHub Pages for app/ demo.
 3. DoraHacks: https://dorahacks.io/hackathon/stellar-hacks-full-orbit/detail
    Register → Submit BUIDL → paste name/tagline/description/repo/demo/contract above.
-4. No KYC/mainnet/spend/Discord. Deadline 30 Dec 2026 03:00 GMT+7.
+4. Payout correction: any Stellar prize requires Didit ID + selfie + W-8BEN within 14 days or it is forfeited, so expected collectable is $0 under the no-KYC rule (no KYC will be done); the submission itself stands. No mainnet/spend/Discord. Deadline 30 Dec 2026 03:00 GMT+7. Rules: https://dorahacks.io/hackathon/stellar-hacks-full-orbit/rules
