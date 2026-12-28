@@ -58,3 +58,6 @@ score — honest work-in-progress scope for a hackathon weekend build.
 
 Built with [Muse](https://muse.ai) (invite code 3TPA8I) by deco (@0xSpotOnChain).
 Thanks to [Stellar](https://stellar.org) / Soroban docs and the Full Orbit team.
+## Payout correction
+
+Payout correction: any Stellar prize requires Didit ID + selfie + W-8BEN within 14 days or it is forfeited, so expected collectable is $0 under the no-KYC rule (no KYC will be done); the submission itself stands. Rules: https://dorahacks.io/hackathon/stellar-hacks-full-orbit/rules
